@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation Serveur - TechnoLogis</title>
+    <style>
+        :root {
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-color: #38bdf8; /* Sky Blue */
+            --accent-hover: #0ea5e9;
+            --success-color: #22c55e;
+            --warning-color: #f59e0b;
+            --code-bg: #0f172a;
+            --border-color: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        /* En-tête */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            background: linear-gradient(90deg, var(--accent-color), #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        /* Cartes d'étapes */
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .step-badge {
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background: var(--accent-color);
+            color: #0f172a;
+            font-weight: 700;
+            padding: 5px 15px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            margin-top: 10px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Code Blocks */
+        .code-block {
+            background: var(--code-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin: 15px 0;
+            position: relative; /* Nécessaire pour positionner le bouton */
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-family: monospace;
+            text-transform: uppercase;
+            /* Laisse de la place pour le bouton à droite */
+            padding-right: 80px; 
+        }
+
+        pre {
+            margin: 0;
+            padding: 15px;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+
+        /* Bouton Copier */
+        .copy-btn {
+            position: absolute;
+            top: 6px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            border-radius: 4px;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            z-index: 10;
+            font-family: sans-serif;
+        }
+
+        .copy-btn:hover {
+            background: var(--accent-color);
+            color: #0f172a;
+            border-color: var(--accent-color);
+        }
+
+        /* Coloration syntaxique basique */
+        .cmd { color: var(--accent-color); }
+        .arg { color: #a5b4fc; }
+        .comment { color: #64748b; font-style: italic; }
+
+        /* Infos et Alertes */
+        .info-box, .warning-box, .success-box {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        .info-box {
+            background: rgba(56, 189, 248, 0.1);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .warning-box {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid var(--warning-color);
+        }
+        
+        .success-box {
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 4px solid var(--success-color);
+        }
+
+        .nano-guide {
+            background: #2d3748;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            border: 1px dashed var(--text-muted);
+        }
+        
+        .keyboard-key {
+            background: #475569;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            border-bottom: 2px solid #1e293b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>TechnoLogis Server Setup</h1>
+        <div class="subtitle">Documentation technique de déploiement (LAMP Stack)</div>
+    </header>
+
+    <!-- ÉTAPE 1 -->
+    <div class="step-card">
+        <div class="step-badge">Étape 1</div>
+        <h2>Mise à jour du "Cerveau"</h2>
+        <p>Tout comme un smartphone, le serveur doit être mis à jour pour être sécurisé avant de commencer.</p>
+        
+        <div class="code-block">
+            <div class="code-header">Terminal Bash</div>
+            <pre><code><span class="cmd">sudo apt update</span> && <span class="cmd">sudo apt upgrade</span> -y</code></pre>
+        </div>
+    </div>
+
+    <!-- ÉTAPE 2 -->
+    <div class="step-card">
+        <div class="step-badge">Étape 2</div>
+        <h2>Installation du Serveur Web (Apache)</h2>
+        <p>Nous installons le logiciel qui va "servir" (afficher) votre site aux visiteurs.</p>
+
+        <div class="info-box">
+            <strong>Action :</strong> On installe Apache et on ouvre "la porte" du pare-feu.
+        </div>
+
+        <div class="code-block">
+            <div class="code-header">Installation & Pare-feu</div>
+            <pre><code><span class="cmd">sudo apt install</span> apache2 -y
+<span class="cmd">sudo ufw allow</span> 'Apache'</code></pre>
+        </div>
+
+        <div class="success-box">
+            <strong>LE TEST DE VÉRIFICATION :</strong><br>
+            Ouvrez un navigateur et tapez l'IP de votre serveur : <code>http://192.168.X.X</code>.<br>
+            <em>Succès :</em> Vous devez voir la page "Apache2 Ubuntu Default Page".
+        </div>
+    </div>
+
+    <!-- ÉTAPE 3 -->
+    <div class="step-card">
+        <div class="step-badge">Étape 3</div>
+        <h2>Installation de PHP</h2>
+        <p>Apache affiche les pages, mais PHP est nécessaire pour la logique (connexions, calculs).</p>
+
+        <div class="code-block">
+            <div class="code-header">Installation des modules</div>
+            <pre><code><span class="cmd">sudo apt install</span> php libapache2-mod-php php-mysql -y</code></pre>
+        </div>
+
+        <h3>Vérification Technique</h3>
+        <p>On crée un petit fichier temporaire pour tester si PHP répond :</p>
+        <div class="code-block">
+            <div class="code-header">Création fichier test</div>
+            <pre><code>echo "&lt;?php phpinfo(); ?&gt;" | <span class="cmd">sudo tee</span> /var/www/html/info.php</code></pre>
+        </div>
+
+        <div class="success-box">
+            <strong>LE TEST :</strong> Allez sur <code>http://IP_SERVEUR/info.php</code>.<br>
+            Vous devez voir une longue page violette avec le logo PHP.
+        </div>
+
+        <div class="warning-box">
+            <strong>⚠ SÉCURITÉ IMPORTANTE</strong><br>
+            Une fois la page violette vue, supprimez ce fichier pour ne pas donner d'infos aux pirates :
+            <div class="code-block" style="margin-top:10px; border:1px solid #f59e0b;">
+                <pre><code><span class="cmd">sudo rm</span> /var/www/html/info.php</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- ÉTAPE 4 -->
+    <div class="step-card">
+        <div class="step-badge">Étape 4</div>
+        <h2>La Base de Données (MariaDB)</h2>
+        <p>C'est ici que seront stockées les informations du projet.</p>
+
+        <h3>1. Installation et Sécurisation</h3>
+        <div class="code-block">
+            <pre><code><span class="cmd">sudo apt install</span> mariadb-server -y
+<span class="cmd">sudo mysql_secure_installation</span></code></pre>
+        </div>
+        <div class="info-box">
+            <strong>Conseil :</strong> L'outil va vous poser des questions. Répondez <strong>Y</strong> (Yes) à tout pour faire simple, et définissez un mot de passe administrateur quand demandé.
+        </div>
+
+        <h3>2. Création de la base TechnoLogis</h3>
+        <p>Connectez-vous d'abord : <code>sudo mariadb</code>. Votre invite va changer en <code>MariaDB [(none)]></code>.</p>
+        <p>Copiez ces lignes une par une (changez le mot de passe !) :</p>
+
+        <div class="code-block">
+            <div class="code-header">Console SQL</div>
+            <pre><code><span class="cmd">CREATE DATABASE</span> technologis_db;
+
+<span class="comment">/* Remplacez MON_MOT_DE_PASSE par le vôtre */</span>
+<span class="cmd">CREATE USER</span> 'techno_user'@'localhost' <span class="cmd">IDENTIFIED BY</span> 'MON_MOT_DE_PASSE';
+
+<span class="cmd">GRANT ALL PRIVILEGES ON</span> technologis_db.* <span class="cmd">TO</span> 'techno_user'@'localhost';
+
+<span class="cmd">FLUSH PRIVILEGES</span>;
+<span class="cmd">EXIT</span>;</code></pre>
+        </div>
+    </div>
+
+    <!-- ÉTAPE 5 -->
+    <div class="step-card">
+        <div class="step-badge">Étape 5</div>
+        <h2>Configuration du Site (Virtual Host)</h2>
+        <p>Nous allons dire à Apache où se trouvent les fichiers de votre projet.</p>
+
+        <h3>1. Création du dossier et Permissions</h3>
+        <div class="code-block">
+            <pre><code><span class="cmd">sudo mkdir</span> /var/www/technologis_prototype
+<span class="comment"># Donner les droits d'accès</span>
+<span class="cmd">sudo chown</span> -R www-data:www-data /var/www/technologis_prototype
+<span class="cmd">sudo chmod</span> -R 755 /var/www/technologis_prototype</code></pre>
+        </div>
+
+        <h3>2. Fichier de Configuration</h3>
+        <p>Nous utilisons l'éditeur <strong>Nano</strong>.</p>
+        <div class="code-block">
+            <pre><code><span class="cmd">sudo nano</span> /etc/apache2/sites-available/technologis.conf</code></pre>
+        </div>
+
+        <div class="nano-guide">
+            <strong>💡 Comment utiliser Nano :</strong>
+            <ol style="margin:10px 0 0 20px; padding:0;">
+                <li>Copiez le code ci-dessous.</li>
+                <li>Collez-le dans la fenêtre noire (Clic droit).</li>
+                <li>Sauvegarder : <span class="keyboard-key">CTRL</span> + <span class="keyboard-key">O</span> puis <span class="keyboard-key">Entrée</span>.</li>
+                <li>Quitter : <span class="keyboard-key">CTRL</span> + <span class="keyboard-key">X</span>.</li>
+            </ol>
+        </div>
+
+        <div class="code-block">
+            <div class="code-header">Contenu à coller</div>
+            <pre><code>&lt;VirtualHost *:80&gt;
+    ServerAdmin webmaster@localhost
+    ServerName prototype.technologis.local
+    DocumentRoot /var/www/technologis_prototype
+
+    &lt;Directory /var/www/technologis_prototype&gt;
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        Require all granted
+    &lt;/Directory&gt;
+
+    ErrorLog ${APACHE_LOG_DIR}/technologis_error.log
+    CustomLog ${APACHE_LOG_DIR}/technologis_access.log combined
+&lt;/VirtualHost&gt;</code></pre>
+        </div>
+
+        <h3>3. Activation</h3>
+        <div class="code-block">
+            <pre><code><span class="cmd">sudo a2ensite</span> technologis.conf
+<span class="cmd">sudo a2dissite</span> 000-default.conf
+<span class="cmd">sudo systemctl restart</span> apache2</code></pre>
+        </div>
+    </div>
+
+    <!-- ÉTAPE 6 -->
+    <div class="step-card">
+        <div class="step-badge">Étape 6</div>
+        <h2>Accès Fichiers (SFTP)</h2>
+        <p>Pour éviter d'écrire le code directement sur le serveur (ce qui est pénible), on crée un accès pour envoyer des fichiers depuis Windows.</p>
+
+        <div class="code-block">
+            <div class="code-header">Création Utilisateur Développeur</div>
+            <pre><code><span class="cmd">sudo apt install</span> openssh-server -y
+<span class="cmd">sudo adduser</span> dev_user
+<span class="comment"># Choisissez un mot de passe simple à retenir</span>
+
+<span class="comment"># Donner la permission d'écrire</span>
+<span class="cmd">sudo usermod</span> -aG www-data dev_user</code></pre>
+        </div>
+
+        <div class="info-box">
+            <strong>Connexion FileZilla :</strong><br>
+            <ul>
+                <li><strong>Hôte :</strong> sftp://IP_DE_TON_UBUNTU</li>
+                <li><strong>Identifiant :</strong> dev_user</li>
+                <li><strong>Mot de passe :</strong> (celui créé juste avant)</li>
+                <li><strong>Cible :</strong> <code>/var/www/technologis_prototype/</code></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ÉTAPE 7 (BONUS) -->
+    <div class="step-card" style="border-color: var(--accent-color);">
+        <div class="step-badge" style="background: #818cf8; color:white;">Étape 7 - Bonus</div>
+        <h2>Pour les Pros : VS Code (Optionnel)</h2>
+        <p>Si vous codez avec VS Code, vous pouvez modifier les fichiers du serveur directement sans passer par FileZilla.</p>
+
+        <ol>
+            <li>Installez l'extension <strong>"Remote - SSH"</strong> dans VS Code.</li>
+            <li>Appuyez sur <span class="keyboard-key">F1</span> et tapez : <code>Remote-SSH: Connect to Host</code>.</li>
+            <li>Entrez la commande suivante :
+                <div class="code-block" style="padding:10px;"><code>dev_user@IP_DE_TON_UBUNTU</code></div>
+            </li>
+            <li>Entrez votre mot de passe.</li>
+            <li>Une fois connecté, ouvrez le dossier : <code>/var/www/technologis_prototype/</code>.</li>
+        </ol>
+    </div>
+
+    <footer style="text-align: center; color: var(--text-muted); margin-top: 50px; border-top: 1px solid var(--border-color); padding-top: 20px;">
+        <p>Projet TechnoLogis &copy; 2025</p>
+    </footer>
+
+</div>
+
+<!-- Script pour ajouter les boutons de copie -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.code-block').forEach(block => {
+            // Créer le bouton
+            const button = document.createElement('button');
+            button.className = 'copy-btn';
+            button.innerText = 'Copier';
+            
+            // Fonction de copie
+            button.addEventListener('click', () => {
+                const codeElement = block.querySelector('code');
+                if (!codeElement) return;
+
+                const textToCopy = codeElement.innerText;
+
+                // Méthode compatible (execCommand) pour iframe
+                const textarea = document.createElement('textarea');
+                textarea.value = textToCopy;
+                textarea.style.position = 'fixed'; // Évite le scroll
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                
+                try {
+                    document.execCommand('copy');
+                    
+                    // Feedback visuel
+                    const originalText = button.innerText;
+                    button.innerText = 'Copié !';
+                    button.style.background = 'var(--success-color)';
+                    button.style.color = '#fff';
+                    button.style.borderColor = 'var(--success-color)';
+                    
+                    setTimeout(() => {
+                        button.innerText = originalText;
+                        button.style.background = '';
+                        button.style.color = '';
+                        button.style.borderColor = '';
+                    }, 2000);
+                } catch (err) {
+                    console.error('Erreur lors de la copie', err);
+                    button.innerText = 'Erreur';
+                } finally {
+                    document.body.removeChild(textarea);
+                }
+            });
+
+            block.appendChild(button);
+        });
+    });
+</script>
+
+</body>
+</html>
